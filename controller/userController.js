@@ -227,8 +227,8 @@ exports.Onboarding = async (req, res) => {
     if (profilePicture) updates.profilePicture = profilePicture;
 
     const user = await userModel
-      .findByIdAndUpdate(req.user._id, updates, { new: true, runValidators: true })
-      .select("-password -otp");
+      .findByIdAndUpdate(req.user._id, updates, { new: true, })
+    
 
     res.status(200).json({
       message: "Onboarding completed successfully",
